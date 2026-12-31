@@ -1,0 +1,6 @@
+{
+  "name": "PosterCraft Studio",
+  "description": "Offline-first high-DPI design studio for YouTube thumbnails, shop offer posters, festival cards, and digital visiting cards with auto PNG logo generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
