@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070c17" />
+  <title>PosterCraft Studio</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Oswald:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Studio Chrome Bar -->
+    <header class="topbar">
+      <div class="brand-lockup">
+        <img src="./logo.png" alt="PosterCraft Studio" class="app-logo" />
+        <div>
+          <div class="app-title">PosterCraft Studio</div>
+          <div class="app-sub">Offline HD · Zero Watermark</div>
+        </div>
+      </div>
+      <button id="openBrandBtn" class="shop-chip" type="button" aria-label="Open My Shop / Brand profile">
+        <img id="headerLogoPreview" class="shop-chip-logo" alt="Shop Logo" />
+        <div class="shop-chip-text">
+          <span class="shop-chip-title">My Shop</span>
+          <span id="headerShopName" class="shop-chip-sub">Apex Digital</span>
+        </div>
+      </button>
+    </header>
+
+    <!-- Pinned Live High-DPI Canvas Preview -->
+    <section class="preview-stage">
+      <div id="canvasWrap" class="canvas-wrap">
+        <canvas id="mainCanvas"></canvas>
+        <span id="resBadge" class="res-badge">1920×1080 HD</span>
+      </div>
+    </section>
+
+    <!-- Scrollable Controls Area -->
+    <main class="controls-scroll">
+      <!-- THUMBNAILS TAB -->
+      <section id="panel-thumbnail" class="studio-panel active">
+        <div class="chip-row space-between">
+          <div class="chip-group">
+            <button class="pill-btn active" data-thumb-format="16:9" type="button">16:9 YouTube</button>
+            <button class="pill-btn" data-thumb-format="9:16" type="button">9:16 Reels</button>
+          </div>
+          <button id="thumbHindiBtn" class="pill-btn" type="button">हिन्दी</button>
+        </div>
+
+        <div class="section-label">Real Template Previews (<span id="thumbCount">12</span>)</div>
+        <div id="thumbTemplates" class="template-carousel"></div>
+
+        <div class="glass-card">
+          <label class="field-label">Headline Text (English or हिन्दी)
+            <textarea id="thumbHeadline" rows="2" placeholder="BIG SECRET&#10;REVEALED!"></textarea>
+          </label>
+          <div class="field-grid-2">
+            <label class="field-label">Badge Text
+              <input id="thumbBadge" type="text" placeholder="LIVE UPDATE" />
+            </label>
+            <label class="field-label">Sub Hook
+              <input id="thumbSub" type="text" placeholder="Step-by-step guide" />
+            </label>
+          </div>
+          <div class="btn-row">
+            <label class="action-btn violet file-btn">
+              <span>Upload Your Photo</span>
+              <input id="thumbPhotoInput" type="file" accept="image/*" hidden />
+            </label>
+            <button id="thumbPhotoClear" class="icon-btn danger" type="button" hidden title="Remove photo">✕</button>
+          </div>
+          <div id="thumbPhotoFilters" class="slider-group" hidden>
+            <label class="slider-label">Brightness <span id="thumbBrightVal">0%</span>
+              <input id="thumbBright" type="range" min="-0.35" max="0.35" step="0.01" value="0" />
+            </label>
+            <label class="slider-label">Contrast <span id="thumbContrastVal">1.08x</span>
+              <input id="thumbContrast" type="range" min="0.7" max="1.6" step="0.02" value="1.08" />
+            </label>
+            <label class="toggle-row">
+              <span>Rim Light &amp; Outer Glow</span>
+              <input id="thumbGlow" type="checkbox" checked />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHOP POSTERS TAB -->
+      <section id="panel-poster" class="studio-panel">
+        <div class="chip-row space-between">
+          <div class="chip-group">
+            <button class="pill-btn active" data-poster-format="1:1" type="button">1:1 Square</button>
+            <button class="pill-btn" data-poster-format="9:16" type="button">9:16 Reels</button>
+          </div>
+          <button id="posterHindiBtn" class="pill-btn" type="button">हिन्दी</button>
+        </div>
+
+        <button class="brand-strip" type="button" data-open-brand>
+          <span class="brand-strip-text" id="posterBrandStrip">Auto-filled: Apex Digital · +91 98765 43210</span>
+          <span class="brand-strip-edit">Edit</span>
+        </button>
+
+        <div class="section-label">Shop Offer Templates (<span id="posterCount">10</span>)</div>
+        <div id="posterTemplates" class="template-carousel"></div>
+
+        <div class="glass-card">
+          <label class="field-label">Offer Headline
+            <input id="posterHeadline" type="text" placeholder="FLAT 50% OFF" />
+          </label>
+          <label class="field-label">Discount / Ribbon Badge
+            <input id="posterBadge" type="text" placeholder="LIMITED OFFER" />
+          </label>
+          <label class="field-label">Short Note / Terms
+            <textarea id="posterNote" rows="2" placeholder="Special Deals on All New Arrivals!"></textarea>
+          </label>
+          <div class="btn-row">
+            <label class="action-btn violet file-btn">
+              <span>Add Product Photo (Optional)</span>
+              <input id="posterPhotoInput" type="file" accept="image/*" hidden />
+            </label>
+            <button id="posterPhotoClear" class="icon-btn danger" type="button" hidden title="Remove photo">✕</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FESTIVALS TAB (Islamic + Indian) -->
+      <section id="panel-festival" class="studio-panel">
+        <div class="chip-row space-between">
+          <div class="chip-group">
+            <button class="pill-btn active" data-fest-format="1:1" type="button">1:1 Square</button>
+            <button class="pill-btn" data-fest-format="9:16" type="button">9:16 Status</button>
+          </div>
+          <button id="festHindiBtn" class="pill-btn" type="button">हिन्दी</button>
+        </div>
+
+        <div class="section-label">Islamic &amp; Indian Celebrations (<span id="festCount">11</span>)</div>
+        <div id="festivalTemplates" class="template-carousel"></div>
+
+        <button class="brand-strip" type="button" data-open-brand>
+          <span class="brand-strip-text" id="festBrandStrip">Sender: Apex Digital · +91 98765 43210</span>
+          <span class="brand-strip-edit">Edit</span>
+        </button>
+
+        <div class="glass-card">
+          <label class="field-label">Greeting Title (English or हिन्दी)
+            <textarea id="festHeadline" rows="2" placeholder="Ramadan Kareem"></textarea>
+          </label>
+          <label class="field-label">Occasion Ribbon
+            <input id="festBadge" type="text" placeholder="BLESSED MONTH" />
+          </label>
+          <label class="field-label">Wishes Message
+            <textarea id="festNote" rows="2" placeholder="May peace and blessings fill your home."></textarea>
+          </label>
+        </div>
+      </section>
+
+      <!-- VISITING CARD TAB -->
+      <section id="panel-card" class="studio-panel">
+        <div class="section-label">Executive Card Templates (<span id="cardCount">6</span>)</div>
+        <div id="cardTemplates" class="template-carousel"></div>
+
+        <div class="glass-card">
+          <div class="section-mini-title">Auto-Populated Card Profile</div>
+          <div id="cardSummary" class="card-summary"></div>
+          <button class="action-btn violet" type="button" data-open-brand>Edit Brand, Contact &amp; Logo</button>
+          <label class="toggle-row">
+            <span>Show Tagline</span>
+            <input id="cardTaglineToggle" type="checkbox" checked />
+          </label>
+          <label class="toggle-row">
+            <span>Show QR Corner Badge</span>
+            <input id="cardQrToggle" type="checkbox" checked />
+          </label>
+        </div>
+      </section>
+
+      <!-- PRO LOGO STUDIO TAB -->
+      <section id="panel-logo" class="studio-panel">
+        <div class="section-label">8 Modern Vector Logo Styles</div>
+        <div id="logoStylesRow" class="chip-scroll"></div>
+
+        <div class="glass-card">
+          <label class="field-label">Brand / Shop Name (English or हिन्दी)
+            <input id="logoBrandName" type="text" placeholder="Apex Digital" />
+          </label>
+          <label class="field-label">Subtext / Slogan
+            <input id="logoSlogan" type="text" placeholder="EST. 2026 · STUDIO" />
+          </label>
+          <div class="sub-label">Icon Symbol Picker</div>
+          <div id="logoSymbolsRow" class="chip-scroll"></div>
+          <div class="sub-label">Color Duo Palette</div>
+          <div id="logoColorsRow" class="palette-row"></div>
+          <label class="toggle-row">
+            <span>Transparency Checkerboard</span>
+            <input id="logoCheckerToggle" type="checkbox" checked />
+          </label>
+          <button id="applyLogoBtn" class="action-btn violet" type="button">Set as Active Brand Logo (Auto-fills Posters)</button>
+        </div>
+      </section>
+
+      <!-- PRO POWER CONTROLS (Adjust Layout) -->
+      <section id="adjustCard" class="glass-card adjust-card">
+        <div class="toggle-row no-margin">
+          <div>
+            <div class="section-mini-title">Adjust Layout</div>
+            <div class="muted-small" id="adjustHint">Toggle ON to drag, resize &amp; style layers</div>
+          </div>
+          <input id="adjustToggle" type="checkbox" class="switch-input" />
+        </div>
+        <div id="adjustControls" hidden>
+          <div class="sub-label">Select Layer to Drag / Resize</div>
+          <div id="layerChips" class="chip-scroll"></div>
+          <label class="slider-label">Layer Size <span id="layerScaleVal">100%</span>
+            <input id="layerScale" type="range" min="0.5" max="1.8" step="0.02" value="1" />
+          </label>
+          <label class="slider-label">Text Stroke / Outline <span id="strokeVal">1.0x</span>
+            <input id="strokeSlider" type="range" min="0" max="2.4" step="0.1" value="1" />
+          </label>
+          <label class="slider-label">Shadow Depth <span id="shadowVal">1.0x</span>
+            <input id="shadowSlider" type="range" min="0" max="2.4" step="0.1" value="1" />
+          </label>
+          <div class="sub-label">Background Gradient Override</div>
+          <div id="gradientOverrideRow" class="palette-row"></div>
+          <div class="btn-row">
+            <button id="undoBtn" class="action-btn ghost" type="button">↶ Undo</button>
+            <button id="resetLayoutBtn" class="action-btn ghost" type="button">↺ Reset Layout</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- One-Tap HD Export Bar -->
+    <div class="export-bar">
+      <button id="exportPngBtn" class="action-btn cyan grow" type="button">↓ HD PNG</button>
+      <button id="exportJpgBtn" class="action-btn ghost" type="button">JPG</button>
+    </div>
+
+    <!-- Clean 5-Tab Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Studio Tabs">
+      <button class="nav-tab active" data-tab="thumbnail" type="button"><span class="nav-ico">▶</span><span>Thumbs</span></button>
+      <button class="nav-tab" data-tab="poster" type="button"><span class="nav-ico">🏷</span><span>Shop</span></button>
+      <button class="nav-tab" data-tab="festival" type="button"><span class="nav-ico">🌙</span><span>Festivals</span></button>
+      <button class="nav-tab" data-tab="card" type="button"><span class="nav-ico">🪪</span><span>Card</span></button>
+      <button class="nav-tab" data-tab="logo" type="button"><span class="nav-ico">✦</span><span>Logo</span></button>
+    </nav>
+
+    <!-- Play Store Compliant Thin Bottom Ad Banner Placeholder -->
+    <div class="ad-banner">
+      <span class="ad-tag">AD</span>
+      <span>PosterCraft · Ad</span>
+    </div>
+  </div>
+
+  <!-- MY SHOP / BRAND DRAWER -->
+  <div id="brandDrawer" class="modal-backdrop" hidden>
+    <div class="drawer-sheet">
+      <div class="drawer-header">
+        <div>
+          <h3>My Shop / Brand</h3>
+          <p class="muted-small">Auto-fills every poster, festival card &amp; visiting card</p>
+        </div>
+        <button id="closeBrandBtn" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="drawer-logo-box">
+        <div class="logo-thumb-check">
+          <img id="drawerLogoPreview" alt="Brand Logo" />
+        </div>
+        <div class="drawer-logo-actions">
+          <button id="quickGenLogoBtn" class="action-btn violet" type="button">✦ Generate Smart Logo</button>
+          <label class="action-btn ghost file-btn">
+            <span>Upload Own PNG</span>
+            <input id="customLogoInput" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+      </div>
+      <div class="form-stack">
+        <label class="field-label">Shop / Channel Name<input id="bShopName" type="text" /></label>
+        <label class="field-label">Tagline<input id="bTagline" type="text" /></label>
+        <label class="field-label">Phone / WhatsApp<input id="bPhone" type="text" /></label>
+        <label class="field-label">Address / City<input id="bAddress" type="text" /></label>
+        <div class="field-grid-2">
+          <label class="field-label">Owner Name<input id="bOwner" type="text" /></label>
+          <label class="field-label">Role / Title<input id="bRole" type="text" /></label>
+        </div>
+        <label class="field-label">Email / Instagram / Web<input id="bEmail" type="text" /></label>
+        <button id="saveBrandBtn" class="action-btn cyan" type="button">Save Brand Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REWARDED / INTERSTITIAL AD TEST MODAL -->
+  <div id="adModal" class="modal-backdrop" hidden>
+    <div class="ad-modal-card">
+      <div class="ad-crown">👑</div>
+      <h3 id="adModalTitle">Watch 1 Short Ad to Unlock This HD Design</h3>
+      <p id="adModalText" class="muted-small"></p>
+      <div id="adProgressWrap" class="ad-progress-wrap" hidden>
+        <div id="adProgressBar" class="ad-progress-bar"></div>
+      </div>
+      <div id="adModalActions" class="btn-col">
+        <button id="watchAdBtn" class="action-btn gold" type="button">▶ Watch Ad &amp; Unlock</button>
+        <button id="cancelAdBtn" class="action-btn ghost" type="button">Maybe Later</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
